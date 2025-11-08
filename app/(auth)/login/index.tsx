@@ -1,3 +1,3 @@
-import Login from '@/modules/auth/login';
+import Login from '@/screens/auth/login';
 
 export default Login;

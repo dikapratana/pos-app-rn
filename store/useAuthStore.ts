@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import { clearToken, getToken, setToken } from "@/utils/storage/token";
 import { create } from "zustand";
 
 interface AuthState {
@@ -13,14 +13,13 @@ export const useAuthStore = create<AuthState>((set) => ({
   isHydrated: false,
 
   setToken: async (token) => {
-    if (token) await SecureStore.setItemAsync("token", token);
-    else await SecureStore.deleteItemAsync("token");
+    if (token) await setToken(token);
+    else await clearToken();
 
     set({ token });
   },
-
   loadToken: async () => {
-    const token = await SecureStore.getItemAsync("token");
+    const token = await getToken();
     set({ token, isHydrated: true });
   },
 }));

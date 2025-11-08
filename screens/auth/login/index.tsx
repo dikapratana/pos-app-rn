@@ -1,6 +1,6 @@
 import { Field } from "@/components/form/hooks/Field";
 import { TextField } from "@/components/form/TextField";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import React from "react";
 import {
@@ -54,6 +54,7 @@ export default function LoginModule() {
               placeholder="Masukkan email"
               keyboardType="email-address"
               component={TextField}
+              containerClassName="mb-4"
               rules={{
                 required: "Email wajib diisi",
                 pattern: {
@@ -67,6 +68,7 @@ export default function LoginModule() {
               name="password"
               label="Password"
               placeholder="Masukkan password"
+              containerClassName="mb-4"
               secureTextEntry={!shoPassword}
               rules={{
                 required: "Password wajib diisi",

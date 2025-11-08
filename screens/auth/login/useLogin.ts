@@ -1,9 +1,13 @@
 import { usePostLogin } from "@/api/auth/login/query";
+import { useAuthStore } from "@/store/useAuthStore";
 import { processApiError } from "@/utils/processApiError";
+import { router } from "expo-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 export default function useLogin() {
+  const { setToken } = useAuthStore();
+
   const {
     control,
     formState: { isValid },
@@ -23,10 +27,13 @@ export default function useLogin() {
 
   const handleLogin = (payload: LoginRequest) => {
     mutate(payload, {
-      onSuccess: (res) => {
-        console.log("sukses", res);
+      onSuccess: (res:LoginResponse) => {
+        setToken(res.accessToken)
+        router.replace('/');        
       },
       onError: (error) => {
+        console.log('error', error);
+        
         processApiError<LoginRequest>(error, setError);
       },
     });

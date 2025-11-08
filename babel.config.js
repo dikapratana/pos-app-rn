@@ -6,6 +6,7 @@ module.exports = function (api) {
       ["babel-preset-expo", { jsxImportSource: "nativewind" }],
       "nativewind/babel",
     ],
+    // plugins: ['nativewind/babel', 'react-native-reanimated/plugin'],
     // TIDAK perlu menambahkan 'react-native-reanimated/plugin' karena Expo sudah mengurusnya.
   };
 };

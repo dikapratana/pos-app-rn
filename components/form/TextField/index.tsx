@@ -42,7 +42,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   const [isFocused, setIsFocused] = useState(false);
 
   return (
-    <View className={cn("w-full mb-4", containerClassName)} style={style}>
+    <View className={cn("w-full", containerClassName)} style={style}>
       {label ? (
         <Text
           className={cn(
@@ -69,7 +69,7 @@ export const TextField: React.FC<TextFieldProps> = ({
 
         <TextInput
           className={cn(
-            "flex-1 text-gray-800 dark:text-gray-100 py-3 text-base",
+            "flex-1 text-gray-800 dark:text-gray-100 py-3 text-base h-12",
             inputClassName
           )}
           placeholder={placeholder}
